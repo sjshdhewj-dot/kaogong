@@ -209,6 +209,92 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
 .quiz-explain .l{color:var(--accent);font-weight:800;margin-bottom:6px;display:block;}
 .quiz-actions{display:flex;justify-content:space-between;margin-top:22px;flex-wrap:wrap;gap:10px;}
 .quiz-score{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;padding:8px 18px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;}
+
+/* ===== 刷题主页（题集中心） ===== */
+.quiz-home{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;}
+.quiz-home .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow);}
+.quiz-home h3{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px;}
+.cat-tile{position:relative;background:var(--surface-alt);border:2px solid transparent;border-radius:14px;padding:16px;cursor:pointer;transition:all .2s;text-align:left;}
+.cat-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.cat-tile.active{border-color:var(--primary);background:var(--primary-soft);}
+.cat-tile .ic{font-size:22px;display:block;margin-bottom:6px;}
+.cat-tile .nm{font-weight:800;font-size:14px;color:var(--text);}
+.cat-tile .num{font-size:11px;color:var(--text-mute);margin-top:4px;}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.filter-row .lbl{font-size:12px;color:var(--text-mute);width:100%;font-weight:700;letter-spacing:.5px;}
+.chip{padding:7px 14px;border-radius:var(--radius-pill);background:var(--surface-alt);border:1.5px solid var(--border);font-size:12px;font-weight:700;color:var(--text-soft);cursor:pointer;transition:all .2s;}
+.chip:hover{border-color:var(--primary);color:var(--primary);}
+.chip.active{background:var(--primary);color:white;border-color:var(--primary);}
+.quiz-home .start-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.quiz-home .start-row .btn{flex:1;min-width:140px;}
+.quiz-home .summary-card{background:linear-gradient(135deg,var(--primary-soft),transparent);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;}
+.quiz-home .summary-card .big{font-size:28px;font-weight:900;color:var(--primary);}
+.quiz-home .summary-card .l{font-size:12px;color:var(--text-mute);margin-top:4px;}
+.quiz-home .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.quiz-home .mini{background:var(--surface-alt);border-radius:10px;padding:12px;text-align:center;}
+.quiz-home .mini .v{font-size:20px;font-weight:900;color:var(--text);}
+.quiz-home .mini .l{font-size:11px;color:var(--text-mute);margin-top:2px;}
+.quiz-home .quick-list{margin-top:14px;}
+.quiz-home .quick-list .quick{display:flex;justify-content:space-between;padding:10px 12px;background:var(--surface-alt);border-radius:10px;font-size:13px;cursor:pointer;margin-bottom:6px;transition:all .2s;}
+.quiz-home .quick-list .quick:hover{background:var(--primary-soft);}
+.quiz-home .quick-list .quick .ti{font-weight:700;}
+.quiz-home .quick-list .quick .v{color:var(--primary);font-weight:800;}
+.quiz-meta-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.meta-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--surface-alt);color:var(--text-soft);}
+.meta-tag.diff-1{background:rgba(16,185,129,.15);color:var(--emerald);}
+.meta-tag.diff-2{background:rgba(245,158,11,.18);color:var(--accent);}
+.meta-tag.diff-3{background:rgba(239,68,68,.15);color:var(--rose);}
+.meta-tag.cat{background:var(--primary-soft);color:var(--primary);}
+
+/* 答题结果页 */
+.quiz-result{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow);text-align:center;}
+.quiz-result .score-circle{width:160px;height:160px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) var(--p,0%),var(--surface-alt) 0);}
+.quiz-result .score-circle .inner{width:130px;height:130px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.quiz-result .score-circle .pct{font-size:34px;font-weight:900;color:var(--primary);}
+.quiz-result .score-circle .lb{font-size:11px;color:var(--text-mute);margin-top:2px;}
+.quiz-result .breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0;}
+.quiz-result .breakdown .it{background:var(--surface-alt);padding:14px;border-radius:12px;}
+.quiz-result .breakdown .v{font-size:22px;font-weight:900;}
+.quiz-result .breakdown .l{font-size:11px;color:var(--text-mute);margin-top:2px;}
+.quiz-result .review-list{text-align:left;max-height:280px;overflow:auto;background:var(--surface-alt);border-radius:12px;padding:14px;margin:14px 0;}
+.quiz-result .review-list .row{padding:8px 10px;border-bottom:1px dashed var(--border);font-size:13px;display:flex;align-items:center;gap:8px;}
+.quiz-result .review-list .row:last-child{border-bottom:none;}
+.quiz-result .review-list .ic{flex-shrink:0;}
+
+/* 学习统计仪表盘 */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;background:var(--primary-soft);opacity:.5;}
+.stat-card .v{font-size:32px;font-weight:900;color:var(--text);position:relative;}
+.stat-card .l{font-size:13px;color:var(--text-mute);margin-top:6px;position:relative;}
+.stat-card .ic{font-size:24px;position:absolute;top:18px;right:18px;}
+.stat-card.acc .v{color:var(--emerald);}
+.stat-card.err .v{color:var(--rose);}
+.stat-card.streak .v{color:var(--accent);}
+.stats-row{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;}
+.stats-row .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow);}
+.stats-row h3{font-size:16px;font-weight:800;margin-bottom:16px;}
+.stats-bar{margin-bottom:14px;}
+.stats-bar .head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;}
+.stats-bar .head .name{font-weight:700;}
+.stats-bar .head .pct{color:var(--text-mute);font-variant-numeric:tabular-nums;}
+.stats-bar .track{height:10px;background:var(--surface-alt);border-radius:5px;overflow:hidden;}
+.stats-bar .track .fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:5px;transition:width .6s;}
+.stats-bar .track .fill.weak{background:linear-gradient(90deg,var(--rose),var(--accent));}
+.stats-bar .track .fill.strong{background:linear-gradient(90deg,var(--emerald),var(--primary));}
+.stats-trend{height:160px;display:flex;align-items:flex-end;gap:6px;padding-top:8px;}
+.stats-trend .col{flex:1;background:linear-gradient(to top,var(--primary),var(--accent));border-radius:6px 6px 0 0;min-height:4px;position:relative;transition:all .3s;}
+.stats-trend .col:hover{filter:brightness(1.15);}
+.stats-trend .col span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--text-mute);white-space:nowrap;}
+.stats-trend .col em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--text);font-style:normal;}
+.stats-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.weak-tag{font-size:12px;padding:5px 10px;border-radius:8px;background:rgba(239,68,68,.12);color:var(--rose);font-weight:700;}
+.strong-tag{font-size:12px;padding:5px 10px;border-radius:8px;background:rgba(16,185,129,.14);color:var(--emerald);font-weight:700;}
+@media(max-width:768px){
+  .quiz-home{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr;}
+}
 /* ===== 错题本 ===== */
 .eb-wrap{max-width:1100px;margin:0 auto;}
 .eb-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px;}
@@ -351,8 +437,9 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
       <li><a href="#countdown">倒计时</a></li>
       <li><a href="#planner">计划生成</a></li>
       <li><a href="#timer">专注计时</a></li>
-      <li><a href="#quiz">刷题练习</a></li>
+      <li><a href="#quiz">智能刷题</a></li>
       <li><a href="#errorbook">错题本</a></li>
+      <li><a href="#stats">学习统计</a></li>
       <li><a href="#notes">学习笔记</a></li>
       <li><a href="#subjects">科目指南</a></li>
     </ul>
@@ -509,32 +596,108 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
 
 <section id="quiz" class="tinted">
   <div class="section-title reveal">
-    <span class="eyebrow">PRACTICE</span>
-    <h2>分模块 <span class="gradient-text">刷题练习</span></h2>
-    <p>精选典型题目，每道题配详细解析。答错自动加入错题本</p>
+    <span class="eyebrow">SMART PRACTICE</span>
+    <h2>专业 <span class="gradient-text">智能刷题</span></h2>
+    <p>200+ 精选真题级题目 · 五大模块均衡覆盖 · 自定义题集 · 答错自动归集错题本</p>
   </div>
   <div class="quiz-wrap">
-    <div class="quiz-pick reveal" id="quizPick">
-      <button class="active" data-cat="yuyan">言语理解</button>
-      <button data-cat="shuliang">数量关系</button>
-      <button data-cat="panduan">判断推理</button>
-      <button data-cat="ziliao">资料分析</button>
-      <button data-cat="changshi">常识判断</button>
+
+    <!-- 主页：题集选择 -->
+    <div class="quiz-home reveal" id="quizHome">
+      <div class="panel">
+        <h3>📚 选择刷题模式</h3>
+        <div class="filter-row">
+          <span class="lbl">📦 题库分类（可多选）</span>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+
+        <div class="filter-row">
+          <span class="lbl">🎯 难度</span>
+          <button class="chip diff active" data-diff="all">全部</button>
+          <button class="chip diff" data-diff="1">基础</button>
+          <button class="chip diff" data-diff="2">中等</button>
+          <button class="chip diff" data-diff="3">进阶</button>
+        </div>
+
+        <div class="filter-row">
+          <span class="lbl">📝 题量</span>
+          <button class="chip count" data-count="10">10 题</button>
+          <button class="chip count active" data-count="20">20 题</button>
+          <button class="chip count" data-count="30">30 题</button>
+          <button class="chip count" data-count="50">50 题</button>
+          <button class="chip count" data-count="0">全部</button>
+        </div>
+
+        <div class="filter-row">
+          <span class="lbl">🔀 出题策略</span>
+          <button class="chip mode active" data-mode="random">随机</button>
+          <button class="chip mode" data-mode="weak">薄弱优先</button>
+          <button class="chip mode" data-mode="new">未做过优先</button>
+          <button class="chip mode" data-mode="review">错题复习</button>
+        </div>
+
+        <div class="start-row">
+          <button class="btn btn-primary" id="quizStart">🚀 开始刷题</button>
+          <button class="btn btn-ghost" id="quizDailyChallenge">⚡ 每日 10 题挑战</button>
+        </div>
+        <div id="quizPickInfo" style="margin-top:12px;font-size:12px;color:var(--text-mute);"></div>
+      </div>
+
+      <div class="panel">
+        <h3>📈 我的练习概况</h3>
+        <div class="summary-card">
+          <div class="big" id="qhTotal">0</div>
+          <div class="l">累计已答题数</div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><div class="v" id="qhAcc" style="color:var(--emerald)">--</div><div class="l">总正确率</div></div>
+          <div class="mini"><div class="v" id="qhDays" style="color:var(--accent)">0</div><div class="l">练习天数</div></div>
+          <div class="mini"><div class="v" id="qhWeak">--</div><div class="l">最薄弱模块</div></div>
+          <div class="mini"><div class="v" id="qhStrong" style="color:var(--emerald)">--</div><div class="l">最熟练模块</div></div>
+        </div>
+        <div class="quick-list" id="qhRecent"></div>
+      </div>
     </div>
-    <div class="quiz-card reveal reveal-d1" id="quizCard">
+
+    <!-- 答题中卡片 -->
+    <div class="quiz-card reveal reveal-d1" id="quizCard" style="display:none;">
       <div class="quiz-progress">
         <span id="quizCounter">第 1/10 题</span>
         <div class="bar"><div class="fill" id="quizBar" style="width:10%"></div></div>
         <span class="quiz-score" id="quizScore">✓ 0 ✗ 0</span>
       </div>
+      <div class="quiz-meta-tags" id="quizMetaTags"></div>
       <div class="quiz-stem" id="quizStem"></div>
       <div class="quiz-options" id="quizOptions"></div>
       <div class="quiz-explain" id="quizExplain"></div>
       <div class="quiz-actions">
-        <button class="btn btn-ghost" id="quizPrev">← 上一题</button>
-        <button class="btn btn-primary" id="quizNext">下一题 →</button>
+        <button class="btn btn-ghost" id="quizExit">⟵ 退出</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" id="quizPrev">← 上一题</button>
+          <button class="btn btn-primary" id="quizNext">下一题 →</button>
+        </div>
       </div>
     </div>
+
+    <!-- 完成结果页 -->
+    <div class="quiz-result reveal" id="quizResult" style="display:none;">
+      <div class="score-circle" id="resultCircle"><div class="inner"><div class="pct" id="resultPct">0%</div><div class="lb">正确率</div></div></div>
+      <h3 id="resultTitle" style="font-size:22px;font-weight:900;margin-bottom:8px;">练习完成！</h3>
+      <p id="resultSubtitle" style="color:var(--text-mute);margin-bottom:8px;"></p>
+      <div class="breakdown">
+        <div class="it"><div class="v" style="color:var(--emerald)" id="resCorrect">0</div><div class="l">答对</div></div>
+        <div class="it"><div class="v" style="color:var(--rose)" id="resWrong">0</div><div class="l">答错</div></div>
+        <div class="it"><div class="v" id="resTotal">0</div><div class="l">总题</div></div>
+        <div class="it"><div class="v" id="resTime">0s</div><div class="l">用时</div></div>
+      </div>
+      <div class="review-list" id="resultReview"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="resAgain">🔁 再来一组</button>
+        <button class="btn btn-ghost" id="resWrongOnly">📕 只刷错题</button>
+        <button class="btn btn-ghost" id="resBack">⟵ 返回主页</button>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -552,6 +715,47 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
       <div class="eb-stat"><div class="n" id="ebPending" style="color:var(--accent)">0</div><div class="l">待复习</div></div>
     </div>
     <div class="eb-list reveal reveal-d1" id="ebList"></div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="section-title reveal">
+    <span class="eyebrow">DASHBOARD</span>
+    <h2>学习 <span class="gradient-text">数据看板</span></h2>
+    <p>用数据驱动备考——一眼看清你的强项、薄弱点和坚持轨迹</p>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="stats-grid">
+      <div class="stat-card reveal"><div class="ic">📝</div><div class="v" id="stTotal">0</div><div class="l">累计答题数</div></div>
+      <div class="stat-card acc reveal reveal-d1"><div class="ic">🎯</div><div class="v" id="stAcc">0%</div><div class="l">总体正确率</div></div>
+      <div class="stat-card err reveal reveal-d2"><div class="ic">📕</div><div class="v" id="stErr">0</div><div class="l">待复习错题</div></div>
+      <div class="stat-card streak reveal reveal-d3"><div class="ic">🔥</div><div class="v" id="stStreak">0</div><div class="l">练习连续天数</div></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="panel reveal">
+        <h3>📊 各模块掌握度</h3>
+        <div id="stModuleBars"></div>
+        <div style="display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:160px;">
+            <div style="font-size:12px;color:var(--text-mute);margin-bottom:6px;">⚠️ 重点突破</div>
+            <div class="stats-tags" id="stWeakTags"></div>
+          </div>
+          <div style="flex:1;min-width:160px;">
+            <div style="font-size:12px;color:var(--text-mute);margin-bottom:6px;">✅ 已经稳定</div>
+            <div class="stats-tags" id="stStrongTags"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal reveal-d1">
+        <h3>📅 近 14 天答题量</h3>
+        <div class="stats-trend" id="stTrend"></div>
+        <div style="margin-top:36px;font-size:12px;color:var(--text-mute);text-align:center;">
+          坚持是最好的策略 · 数据保存在本地浏览器
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -818,113 +1022,373 @@ const Timer={
 };
 Timer.init();
 
-/* ===== 题库 ===== */
-const QuestionBank={
-  yuyan:[
-    {stem:'近年来，"国潮"消费持续升温，从美妆服饰到文化创意产品，本土品牌借助传统文化元素____，赢得了消费者特别是年轻群体的青睐。',opts:['脱颖而出','异军突起','独树一帜','一鸣惊人'],ans:0,exp:'"脱颖而出"指才能完全显露出来，强调"显现"，与"国潮品牌借助传统文化元素赢得青睐"的语境契合。"异军突起"强调突然出现并发展迅速；"独树一帜"强调独特风格；"一鸣惊人"指一下子做出惊人的成绩，均不如"脱颖而出"贴切。'},
-    {stem:'中华文明绵延数千年，有其独特的价值体系。中华优秀传统文化已经成为中华民族的____，潜移默化影响着中国人的思想方式和行为方式。',opts:['基因','烙印','灵魂','名片'],ans:0,exp:'"基因"比喻事物的根本要素，强调内在的、根本性的影响，与"潜移默化影响"语境呼应。其他三个词或强调表面特征，或语义偏轻。'},
-    {stem:'下列各句中没有语病的一项是：',opts:['通过这次社会实践活动，使我深受教育。','他的家乡是河北省石家庄市人。','是否努力学习是取得好成绩的关键。','这次会议的主要任务是讨论并研究本季度的工作计划。'],ans:2,exp:'A 项滥用介词导致主语缺失（去掉"通过"或"使"）；B 项主宾搭配不当（家乡是地点，不是"人"）；D 项语序不当（应先研究后讨论）。C 项前后照应工整，"是否…是…的关键"两面对两面，正确。'},
-    {stem:'文化遗产保护与城市发展之间存在着复杂的张力。一方面，城市更新需要为新功能腾出空间；另一方面，____。在二者的拉锯中，既不能因循守旧，也不能____。',opts:['老建筑承载着城市记忆和身份认同；推倒重来','城市必须不断扩张；故步自封','保护工作刻不容缓；瞻前顾后','文化资源是稀缺的；矫枉过正'],ans:0,exp:'第一空需与"为新功能腾出空间"形成对立面，强调老建筑的文化价值；第二空与"因循守旧"对立，应是"过度激进、推倒一切"的意思。A 项最贴合。'}
-  ],
-  shuliang:[
-    {stem:'某工程甲单独做需 20 天，乙单独做需 30 天，两人合作多少天能完成全部工作？',opts:['10','12','14','15'],ans:1,exp:'设工程量为 60 单位（20 和 30 的最小公倍数）。甲效率 60÷20=3，乙效率 60÷30=2，合作每天完成 5 单位，60÷5=12 天。'},
-    {stem:'一辆汽车从 A 地到 B 地，去时速度 60km/h，回来时速度 40km/h，求往返平均速度（km/h）。',opts:['48','50','52','45'],ans:0,exp:'往返平均速度=2×60×40/(60+40)=4800/100=48 km/h，调和平均数公式。'},
-    {stem:'一商品成本 80 元，标价 120 元，打 8 折出售，利润率是多少？',opts:['10%','15%','20%','25%'],ans:2,exp:'实际售价=120×0.8=96 元；利润=96-80=16 元；利润率=16/80=20%。'},
-    {stem:'5 个人围坐一桌，有几种不同坐法？',opts:['24','60','120','720'],ans:0,exp:'圆排列公式 (n-1)! = (5-1)! = 24 种。'}
-  ],
-  panduan:[
-    {stem:'图形推理：1，2，4，8，16，（）',opts:['24','30','32','64'],ans:2,exp:'各项依次为 2 的 0、1、2、3、4 次方，下一项为 2^5=32。'},
-    {stem:'类比推理：医生：医院 相当于 （）',opts:['学生：教室','演员：剧院','农民：田地','律师：法院'],ans:1,exp:'医生在医院工作，强调职业与工作场所的对应关系。演员在剧院工作（虽然现代多在影棚，但传统对应仍成立）；学生在教室"学习"，但学生主体在学校；农民在田地工作但"田地"过于具体；律师在律师事务所，"法院"是出庭场所而非主要工作地。最贴合的是 B。'},
-    {stem:'定义判断：所谓"路径依赖"，是指一旦人们做了某种选择，就好比走上一条不归之路，惯性的力量会使这一选择不断自我强化。下列符合此定义的是：',opts:['为节约时间，小李每天上班都走最近的一条路','某公司沿用十年前的规章制度，即便效率低下也不愿改变','王教授坚持每天读书两小时，培养了良好习惯','学生根据老师讲解掌握了正确的解题方法'],ans:1,exp:'路径依赖核心是"沿用既有选择并自我强化"，B 项明确体现"沿用低效旧制度不愿改变"，最符合定义。其他选项要么是合理选择，要么是良好习惯，并无"被惯性束缚"之意。'},
-    {stem:'逻辑判断：所有公务员都参加了体检，张某没参加体检。由此可推出：',opts:['张某不是公务员','张某可能是公务员','体检的都是公务员','张某身体有问题'],ans:0,exp:'由"所有公务员都参加体检"逆否命题为"没参加体检的都不是公务员"，张某未参加，故必然不是公务员。这是典型的"翻译推理"题目。'}
-  ],
-  ziliao:[
-    {stem:'某市 2023 年 GDP 为 8000 亿元，同比增长 6%。则 2022 年 GDP 约为：',opts:['7547 亿','7600 亿','8480 亿','7000 亿'],ans:0,exp:'基期值=现期/(1+r)=8000/(1+6%)=8000/1.06≈7547 亿元。注意基期题型常用"现期÷(1+增长率)"。'},
-    {stem:'A 部门 2023 年收入 600 万元，B 部门收入 400 万元，则 A 占 A、B 总和的比重为：',opts:['40%','50%','60%','66.7%'],ans:2,exp:'比重=600/(600+400)=600/1000=60%。'},
-    {stem:'2023 年某产品产量 1200 万件，比 2022 年增长 20%，2022 年比 2021 年增长 25%，则 2021 年产量为：',opts:['750 万件','800 万件','900 万件','1000 万件'],ans:1,exp:'2022 年=1200/1.2=1000 万件；2021 年=1000/1.25=800 万件。'},
-    {stem:'若某指标 2018-2023 年年均增长率为 10%，已知 2018 年值为 100，则 2023 年值约为：',opts:['150','161','170','180'],ans:1,exp:'1.1^5≈1.61，故 2023 年≈100×1.61=161。常用近似：1.1^5≈1.61。'}
-  ],
-  changshi:[
-    {stem:'下列哪项是中国共产党的根本宗旨？',opts:['为人民服务','实事求是','艰苦奋斗','解放思想'],ans:0,exp:'《党章》明确规定，"全心全意为人民服务"是中国共产党的根本宗旨。"实事求是"是党的思想路线核心。'},
-    {stem:'2024 年是我国全面建设社会主义现代化国家的关键之年，也是实施"____"规划承上启下的关键一年。',opts:['"十三五"','"十四五"','"十五五"','"十二五"'],ans:1,exp:'"十四五"规划时期为 2021-2025 年，2024 年正是该规划承上启下的关键一年。'},
-    {stem:'下列法律中，被誉为"经济宪法"的是：',opts:['《公司法》','《民法典》','《反垄断法》','《合同法》'],ans:2,exp:'《反垄断法》因维护市场竞争秩序、保障经济运行的根本规则，被誉为"经济宪法"。《民法典》是社会生活的百科全书。'},
-    {stem:'下列地理常识正确的是：',opts:['黄河是中国第一长河','长江入海口位于江苏','珠穆朗玛峰位于中尼边境','秦岭—淮河是亚热带和温带的分界线'],ans:2,exp:'A 错，长江是中国第一长河；B 错，长江入海口在上海；D 中"秦岭—淮河"是亚热带与暖温带分界，但中学常识中常表述为"亚热带与温带分界"，争议；C 完全正确，珠峰位于中国与尼泊尔边境。'}
+/* ===== 题库（外置 JSON 加载） ===== */
+const QB={
+  data:null,        // {version,categories,diffNames,questions:[]}
+  byId:{},          // id -> question
+  byCat:{},         // catKey -> [questions]
+  catKeys:[],       // 顺序
+  letters:['A','B','C','D','E','F'],
+  catName(c){return this.data&&this.data.categories[c]?this.data.categories[c].name:c;},
+  catIcon(c){return this.data&&this.data.categories[c]?this.data.categories[c].icon:'📘';},
+  diffName(d){return this.data&&this.data.diffNames?this.data.diffNames[String(d)]||'':'';},
+  optText(s){return String(s).replace(/^[A-D]\.\s*/, '');},
+  async load(){
+    try{
+      const res=await fetch('questions.json',{cache:'no-cache'});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      this.data=await res.json();
+    }catch(e){
+      console.warn('题库加载失败：',e);
+      // 回退：内嵌最小题库（保证离线/file://也能用）
+      this.data=window.__FALLBACK_QB__||{categories:{},diffNames:{"1":"基础","2":"中等","3":"进阶"},questions:[]};
+      showToast('⚠️ 题库加载失败，使用内置应急题库');
+    }
+    this.byId={};this.byCat={};this.catKeys=Object.keys(this.data.categories||{});
+    this.catKeys.forEach(k=>this.byCat[k]=[]);
+    (this.data.questions||[]).forEach(q=>{
+      // 选项可能形如 "A. xxx"，统一去前缀
+      q._opts=(q.opts||[]).map(o=>this.optText(o));
+      this.byId[q.id]=q;
+      if(this.byCat[q.cat])this.byCat[q.cat].push(q);
+    });
+    return this.data;
+  }
+};
+// 应急回退题库（最小集，部署正常时不会用到）
+window.__FALLBACK_QB__={
+  categories:{yuyan:{name:'言语理解',icon:'📖'},shuliang:{name:'数量关系',icon:'🔢'},panduan:{name:'判断推理',icon:'🧩'},ziliao:{name:'资料分析',icon:'📊'},changshi:{name:'常识判断',icon:'💡'}},
+  diffNames:{"1":"基础","2":"中等","3":"进阶"},
+  questions:[
+    {id:'fb-1',cat:'changshi',type:'政治',diff:1,stem:'我国现行宪法颁布于哪一年？',opts:['1954','1975','1978','1982'],ans:3,exp:'1982年宪法是我国现行宪法。'}
   ]
 };
 
+/* ===== 答题记录（学习仪表盘的数据源） ===== */
+const QHist={
+  // 单条记录: {id, cat, ans:正确, sel:用户选择, t:时间戳, ok:bool}
+  push(rec){const a=store.get('qhistory',[]);a.push(rec);if(a.length>5000)a.splice(0,a.length-5000);store.set('qhistory',a);},
+  all(){return store.get('qhistory',[]);},
+  totalDays(){const set=new Set(this.all().map(r=>new Date(r.t).toDateString()));return set.size;},
+  acc(){const a=this.all();if(!a.length)return null;const c=a.filter(r=>r.ok).length;return Math.round(c/a.length*100);},
+  byCatStats(){const o={};this.all().forEach(r=>{(o[r.cat]=o[r.cat]||{c:0,t:0}).t++;if(r.ok)o[r.cat].c++;});return o;},
+  trend14(){
+    const days=[];const now=new Date();
+    for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push({key:d.toDateString(),label:(d.getMonth()+1)+'/'+d.getDate(),n:0});}
+    const map=Object.fromEntries(days.map(d=>[d.key,d]));
+    this.all().forEach(r=>{const k=new Date(r.t).toDateString();if(map[k])map[k].n++;});
+    return days;
+  }
+};
+
+/* ===== 智能刷题控制器 ===== */
 const Quiz={
-  cat:'yuyan',idx:0,answers:{},score:{c:0,w:0},
+  // 主页筛选状态
+  pickCats:new Set(),pickDiff:'all',pickCount:20,pickMode:'random',
+  // 当前会话
+  view:'home', queue:[], idx:0, answers:{}, score:{c:0,w:0}, startAt:0,
+
   init(){
-    $$('#quizPick button').forEach(b=>b.addEventListener('click',()=>{
-      $$('#quizPick button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-      this.cat=b.dataset.cat;this.idx=0;this.answers={};this.score={c:0,w:0};this.render();
-    }));
+    this.renderHome();
+    // 分类瓦片
+    $('#catGrid').addEventListener('click',e=>{
+      const t=e.target.closest('.cat-tile');if(!t)return;
+      const c=t.dataset.cat;
+      if(this.pickCats.has(c))this.pickCats.delete(c);else this.pickCats.add(c);
+      t.classList.toggle('active');this.refreshPickInfo();
+    });
+    // 难度
+    $$('.chip.diff').forEach(b=>b.addEventListener('click',()=>{$$('.chip.diff').forEach(x=>x.classList.remove('active'));b.classList.add('active');this.pickDiff=b.dataset.diff;this.refreshPickInfo();}));
+    // 题量
+    $$('.chip.count').forEach(b=>b.addEventListener('click',()=>{$$('.chip.count').forEach(x=>x.classList.remove('active'));b.classList.add('active');this.pickCount=parseInt(b.dataset.count);this.refreshPickInfo();}));
+    // 模式
+    $$('.chip.mode').forEach(b=>b.addEventListener('click',()=>{$$('.chip.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');this.pickMode=b.dataset.mode;this.refreshPickInfo();}));
+
+    $('#quizStart').addEventListener('click',()=>this.start());
+    $('#quizDailyChallenge').addEventListener('click',()=>this.startDaily());
     $('#quizPrev').addEventListener('click',()=>{if(this.idx>0){this.idx--;this.render();}});
-    $('#quizNext').addEventListener('click',()=>{const arr=QuestionBank[this.cat];if(this.idx<arr.length-1){this.idx++;this.render();}else{showToast('🎓 已是最后一题，可切换分类继续');}});
-    this.render();
+    $('#quizNext').addEventListener('click',()=>{
+      if(this.idx<this.queue.length-1){this.idx++;this.render();}
+      else{this.finish();}
+    });
+    $('#quizExit').addEventListener('click',()=>{if(confirm('确认退出当前练习？已答题目会保留')){this.toHome();}});
+    $('#resBack').addEventListener('click',()=>this.toHome());
+    $('#resAgain').addEventListener('click',()=>this.start());
+    $('#resWrongOnly').addEventListener('click',()=>{
+      const wrongIds=Object.entries(this.answers).filter(([id,a])=>a.sel!==QB.byId[id].ans).map(([id])=>id);
+      if(!wrongIds.length)return showToast('🎉 没有错题，挑战成功！');
+      this.queue=wrongIds.map(id=>QB.byId[id]);this.idx=0;this.answers={};this.score={c:0,w:0};this.startAt=Date.now();this.setView('card');this.render();
+    });
   },
+
+  renderHome(){
+    const grid=$('#catGrid');
+    grid.innerHTML=QB.catKeys.map(k=>`
+      <div class="cat-tile" data-cat="${k}">
+        <span class="ic">${QB.catIcon(k)}</span>
+        <div class="nm">${QB.catName(k)}</div>
+        <div class="num">${(QB.byCat[k]||[]).length} 题</div>
+      </div>`).join('');
+    this.refreshPickInfo();
+    this.refreshSummary();
+  },
+
+  refreshPickInfo(){
+    const pool=this.poolNow();
+    $('#quizPickInfo').innerHTML=`📊 当前可选题数：<b style="color:var(--primary)">${pool.length}</b>${this.pickCount?` · 本次练习：<b>${Math.min(this.pickCount||pool.length,pool.length)}</b> 题`:''}`;
+  },
+
+  poolNow(){
+    let pool=[];
+    if(this.pickCats.size===0)pool=Object.values(QB.byId);
+    else this.pickCats.forEach(c=>pool=pool.concat(QB.byCat[c]||[]));
+    if(this.pickDiff!=='all')pool=pool.filter(q=>String(q.diff)===this.pickDiff);
+    return pool;
+  },
+
+  refreshSummary(){
+    const all=QHist.all();
+    $('#qhTotal').textContent=all.length;
+    $('#qhAcc').textContent=QHist.acc()==null?'--':(QHist.acc()+'%');
+    $('#qhDays').textContent=QHist.totalDays();
+    const stats=QHist.byCatStats();
+    let weak=null,strong=null;
+    Object.entries(stats).forEach(([c,o])=>{if(o.t<3)return;const r=o.c/o.t;if(weak==null||r<weak.r)weak={c,r};if(strong==null||r>strong.r)strong={c,r};});
+    $('#qhWeak').textContent=weak?QB.catName(weak.c):'--';
+    $('#qhStrong').textContent=strong?QB.catName(strong.c):'--';
+    // 最近 5 次会话
+    const recent=store.get('qsessions',[]).slice(-5).reverse();
+    $('#qhRecent').innerHTML=recent.length?('<div style="font-size:12px;color:var(--text-mute);margin-bottom:8px;">📜 最近练习</div>'+recent.map(s=>`<div class="quick"><span class="ti">${s.label}</span><span class="v">${s.acc}% · ${s.total}题</span></div>`).join('')):'';
+  },
+
+  start(){
+    let pool=this.poolNow();
+    if(this.pickMode==='review'){
+      const eb=store.get('errorbook',[]);
+      const errIds=new Set(eb.filter(x=>!x.mastered).map(x=>x.id));
+      pool=pool.filter(q=>errIds.has(q.id));
+      if(!pool.length)return showToast('🎉 当前筛选下没有待复习错题');
+    }else if(this.pickMode==='new'){
+      const done=new Set(QHist.all().map(r=>r.id));
+      const fresh=pool.filter(q=>!done.has(q.id));
+      if(fresh.length>=Math.min(5,this.pickCount||5))pool=fresh;
+    }else if(this.pickMode==='weak'){
+      // 优先选择正确率低或未做的题
+      const stats={};QHist.all().forEach(r=>{(stats[r.id]=stats[r.id]||{c:0,t:0}).t++;if(r.ok)stats[r.id].c++;});
+      pool=pool.slice().sort((a,b)=>{
+        const ra=stats[a.id]?stats[a.id].c/stats[a.id].t:-0.5;
+        const rb=stats[b.id]?stats[b.id].c/stats[b.id].t:-0.5;
+        return ra-rb;
+      });
+    }
+    if(!pool.length)return showToast('⚠️ 题库为空，请调整筛选条件');
+    if(this.pickMode==='random'||this.pickMode==='review')this.shuffle(pool);
+    const n=this.pickCount?Math.min(this.pickCount,pool.length):pool.length;
+    this.queue=pool.slice(0,n);
+    this.idx=0;this.answers={};this.score={c:0,w:0};this.startAt=Date.now();
+    this.setView('card');this.render();
+    showToast(`🚀 开始 ${n} 题练习，加油！`);
+  },
+
+  startDaily(){
+    // 每日 10 题挑战：均衡 5 模块、按日期种子
+    const seed=new Date().toDateString();
+    const rng=this.seedRng(seed);
+    const picked=[];
+    QB.catKeys.forEach(c=>{
+      const arr=(QB.byCat[c]||[]).slice();this.shuffle(arr,rng);
+      picked.push(...arr.slice(0,2));
+    });
+    if(!picked.length)return showToast('⚠️ 题库未就绪');
+    this.queue=picked;this.idx=0;this.answers={};this.score={c:0,w:0};this.startAt=Date.now();
+    this.setView('card');this.render();
+    showToast('⚡ 今日 10 题挑战开始！');
+  },
+
+  shuffle(a,rng){const r=rng||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;},
+  seedRng(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;return ()=>{s=(s*1664525+1013904223)>>>0;return s/0xFFFFFFFF;};},
+
+  setView(v){
+    this.view=v;
+    $('#quizHome').style.display=v==='home'?'grid':'none';
+    $('#quizCard').style.display=v==='card'?'block':'none';
+    $('#quizResult').style.display=v==='result'?'block':'none';
+  },
+
+  toHome(){this.setView('home');this.refreshSummary();},
+
   render(){
-    const arr=QuestionBank[this.cat];const q=arr[this.idx];const aKey=this.cat+'_'+this.idx;const sel=this.answers[aKey];
-    $('#quizCounter').textContent=`第 ${this.idx+1}/${arr.length} 题`;
-    $('#quizBar').style.width=((this.idx+1)/arr.length*100)+'%';
+    const q=this.queue[this.idx];if(!q)return;
+    const ar=this.answers[q.id];
+    $('#quizCounter').textContent=`第 ${this.idx+1}/${this.queue.length} 题`;
+    $('#quizBar').style.width=((this.idx+1)/this.queue.length*100)+'%';
     $('#quizScore').innerHTML=`✓ ${this.score.c} <span style="opacity:.7">/</span> ✗ ${this.score.w}`;
+    $('#quizMetaTags').innerHTML=`
+      <span class="meta-tag cat">${QB.catIcon(q.cat)} ${QB.catName(q.cat)}</span>
+      ${q.type?`<span class="meta-tag">${q.type}</span>`:''}
+      <span class="meta-tag diff-${q.diff}">${QB.diffName(q.diff)||'难度'+q.diff}</span>
+    `;
     $('#quizStem').innerHTML=`<span class="tag">${this.idx+1}</span>${q.stem}`;
-    const letters=['A','B','C','D'];
-    $('#quizOptions').innerHTML=q.opts.map((o,i)=>{
+    $('#quizOptions').innerHTML=q._opts.map((o,i)=>{
       let cls='quiz-option';
-      if(sel!=null){if(i===q.ans)cls+=' correct';else if(i===sel)cls+=' wrong';}
-      return `<div class="${cls}" data-i="${i}"><span class="key">${letters[i]}</span><span>${o}</span></div>`;
+      if(ar!=null){if(i===q.ans)cls+=' correct';else if(i===ar.sel)cls+=' wrong';}
+      return `<div class="${cls}" data-i="${i}"><span class="key">${QB.letters[i]}</span><span>${o}</span></div>`;
     }).join('');
     $$('#quizOptions .quiz-option').forEach(el=>el.addEventListener('click',()=>this.answer(parseInt(el.dataset.i))));
     const ex=$('#quizExplain');
-    if(sel!=null){ex.classList.add('show');ex.innerHTML=`<span class="l">📖 解析（正确答案：${letters[q.ans]}）</span>${q.exp}`;}
+    if(ar!=null){ex.classList.add('show');ex.innerHTML=`<span class="l">📖 解析（正确答案：${QB.letters[q.ans]}）</span>${q.exp||''}`;}
     else{ex.classList.remove('show');ex.innerHTML='';}
+    $('#quizNext').textContent=this.idx>=this.queue.length-1?'🏁 完成 →':'下一题 →';
   },
+
   answer(i){
-    const arr=QuestionBank[this.cat];const q=arr[this.idx];const aKey=this.cat+'_'+this.idx;
-    if(this.answers[aKey]!=null)return;
-    this.answers[aKey]=i;
-    if(i===q.ans){this.score.c++;showToast('✅ 答对了！');}
-    else{this.score.w++;showToast('❌ 答错，已加入错题本');
-      const eb=store.get('errorbook',[]);
-      if(!eb.find(x=>x.cat===this.cat&&x.idx===this.idx))eb.push({cat:this.cat,idx:this.idx,t:Date.now(),sel:i});
-      store.set('errorbook',eb);if(window.ErrorBook)window.ErrorBook.render();}
+    const q=this.queue[this.idx];if(this.answers[q.id]!=null)return;
+    const ok=i===q.ans;
+    this.answers[q.id]={sel:i,ok,t:Date.now()};
+    if(ok){this.score.c++;showToast('✅ 答对了！');}
+    else{this.score.w++;showToast('❌ 答错，已加入错题本');ErrorBook.addOnWrong(q,i);}
+    QHist.push({id:q.id,cat:q.cat,sel:i,ok,t:Date.now()});
+    // 若已掌握的错题答对，标记记录一次复习
+    ErrorBook.onAnswer(q.id,ok);
     this.render();
+  },
+
+  finish(){
+    const total=this.queue.length;const right=this.score.c;const acc=total?Math.round(right/total*100):0;
+    const dur=Math.max(1,Math.round((Date.now()-this.startAt)/1000));
+    const dm=`${Math.floor(dur/60)}'${String(dur%60).padStart(2,'0')}"`;
+    // 保存会话
+    const sessions=store.get('qsessions',[]);
+    const catSet=this.pickCats.size?[...this.pickCats].map(c=>QB.catName(c)).join('+'):'综合';
+    sessions.push({label:catSet+(this.pickDiff!=='all'?'·'+QB.diffName(this.pickDiff):''),total,acc,t:Date.now()});
+    if(sessions.length>50)sessions.splice(0,sessions.length-50);
+    store.set('qsessions',sessions);
+
+    const ttl=acc>=90?'🏆 表现优秀！':acc>=70?'👏 完成不错':acc>=50?'💪 继续加油':'📚 把错题吃透就是进步';
+    $('#resultTitle').textContent=ttl;
+    $('#resultSubtitle').textContent=`本组共 ${total} 题，答对 ${right} 题`;
+    $('#resultPct').textContent=acc+'%';
+    $('#resultCircle').style.setProperty('--p',acc+'%');
+    $('#resCorrect').textContent=right;
+    $('#resWrong').textContent=total-right;
+    $('#resTotal').textContent=total;
+    $('#resTime').textContent=dm;
+    $('#resultReview').innerHTML=this.queue.map((q,i)=>{
+      const a=this.answers[q.id];const ok=a&&a.ok;
+      const stem=q.stem.length>40?q.stem.slice(0,38)+'…':q.stem;
+      return `<div class="row"><span class="ic">${ok?'✅':'❌'}</span><span style="flex:1">${i+1}. ${stem}</span><span style="color:var(--text-mute);font-size:12px;">${QB.catName(q.cat)}</span></div>`;
+    }).join('');
+    this.setView('result');
+    if(window.Stats)Stats.render();
+    if(window.ErrorBook)ErrorBook.render();
   }
 };
-Quiz.init();
 
-/* ===== 错题本 ===== */
+/* ===== 智能错题本（含间隔重复） ===== */
 window.ErrorBook={
-  catName:{yuyan:'言语理解',shuliang:'数量关系',panduan:'判断推理',ziliao:'资料分析',changshi:'常识判断'},
-  letters:['A','B','C','D'],
+  // 记录: {id,cat,sel,t,mastered,reviewN,nextDue,box}
+  // 简化版 SM-2: box 1-5, 每盒间隔 1/2/4/7/15 天
+  intervals:[1,2,4,7,15],
+  addOnWrong(q,sel){
+    const eb=store.get('errorbook',[]);
+    const exist=eb.find(x=>x.id===q.id);
+    if(exist){exist.box=Math.max(1,(exist.box||1)-1);exist.t=Date.now();exist.sel=sel;exist.mastered=false;exist.nextDue=Date.now()+this.intervals[exist.box-1]*86400000;}
+    else eb.push({id:q.id,cat:q.cat,sel,t:Date.now(),mastered:false,reviewN:0,box:1,nextDue:Date.now()+86400000});
+    store.set('errorbook',eb);this.render();
+  },
+  onAnswer(id,ok){
+    const eb=store.get('errorbook',[]);const x=eb.find(e=>e.id===id);if(!x||x.mastered)return;
+    x.reviewN=(x.reviewN||0)+1;
+    if(ok){x.box=Math.min(5,(x.box||1)+1);if(x.box>=5)x.mastered=true;x.nextDue=Date.now()+this.intervals[x.box-1]*86400000;}
+    else{x.box=1;x.nextDue=Date.now()+this.intervals[0]*86400000;x.mastered=false;}
+    store.set('errorbook',eb);
+  },
   render(){
     const eb=store.get('errorbook',[]);
     $('#ebTotal').textContent=eb.length;
     const todayKey=new Date().toDateString();
     $('#ebToday').textContent=eb.filter(x=>new Date(x.t).toDateString()===todayKey).length;
     $('#ebMastered').textContent=eb.filter(x=>x.mastered).length;
-    $('#ebPending').textContent=eb.filter(x=>!x.mastered).length;
+    const dueNow=eb.filter(x=>!x.mastered&&(!x.nextDue||x.nextDue<=Date.now())).length;
+    $('#ebPending').innerHTML=`${dueNow}<span style="font-size:12px;color:var(--text-mute);font-weight:600;"> / ${eb.filter(x=>!x.mastered).length}</span>`;
     if(eb.length===0){$('#ebList').innerHTML=`<div class="eb-empty">📚 错题本空空如也，去刷题区开始练习吧！<br><br><button class="btn btn-primary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">前往刷题</button></div>`;return;}
-    $('#ebList').innerHTML=eb.slice().reverse().map((x,ri)=>{
-      const idx=eb.length-1-ri;const q=QuestionBank[x.cat][x.idx];const d=new Date(x.t);
-      const ts=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    // 排序：到期>未掌握>已掌握
+    const sorted=eb.slice().sort((a,b)=>{
+      const ad=a.mastered?2:((a.nextDue||0)<=Date.now()?0:1);
+      const bd=b.mastered?2:((b.nextDue||0)<=Date.now()?0:1);
+      if(ad!==bd)return ad-bd;return (b.t||0)-(a.t||0);
+    });
+    $('#ebList').innerHTML=sorted.map(x=>{
+      const q=QB.byId[x.id];if(!q)return '';
+      const d=new Date(x.t);const ts=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      const dueLabel=x.mastered?'✅ 已掌握':((x.nextDue||0)<=Date.now()?'🔴 待复习':'⏳ '+(new Date(x.nextDue).toLocaleDateString())+' 到期');
+      const sel=x.sel!=null?QB.letters[x.sel]+'.'+(q._opts[x.sel]||''):'未选';
       return `<div class="eb-item">
-        <div class="head"><span class="cat">${this.catName[x.cat]}</span><span class="t">${ts}${x.mastered?' · ✅ 已掌握':''}</span></div>
+        <div class="head"><span class="cat">${QB.catName(x.cat)} · 第 ${x.box||1}/5 盒</span><span class="t">${ts} · ${dueLabel}</span></div>
         <div class="stem">${q.stem}</div>
-        <div class="ans-line">你的选择：<span class="my">${this.letters[x.sel]}.${q.opts[x.sel]}</span> ｜ 正确答案：<span class="right">${this.letters[q.ans]}.${q.opts[q.ans]}</span></div>
-        <div class="ans-line" style="margin-top:6px;background:var(--surface-alt);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.7;">📖 ${q.exp}</div>
+        <div class="ans-line">你的选择：<span class="my">${sel}</span> ｜ 正确答案：<span class="right">${QB.letters[q.ans]}.${q._opts[q.ans]}</span></div>
+        <div class="ans-line" style="margin-top:6px;background:var(--surface-alt);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.7;">📖 ${q.exp||''}</div>
         <div class="actions">
-          <button onclick="ErrorBook.toggleMaster(${idx})">${x.mastered?'↩ 标记为待复习':'✅ 标记已掌握'}</button>
-          <button class="danger" onclick="ErrorBook.remove(${idx})">🗑 移除</button>
+          <button onclick="ErrorBook.toggleMaster('${x.id}')">${x.mastered?'↩ 标记为待复习':'✅ 标记已掌握'}</button>
+          <button class="danger" onclick="ErrorBook.remove('${x.id}')">🗑 移除</button>
         </div>
       </div>`;
     }).join('');
   },
-  toggleMaster(i){const eb=store.get('errorbook',[]);eb[i].mastered=!eb[i].mastered;store.set('errorbook',eb);this.render();showToast(eb[i].mastered?'🎉 已标记为掌握':'📌 已重新加入复习');},
-  remove(i){const eb=store.get('errorbook',[]);eb.splice(i,1);store.set('errorbook',eb);this.render();showToast('🗑 已从错题本移除');}
+  toggleMaster(id){const eb=store.get('errorbook',[]);const x=eb.find(e=>e.id===id);if(!x)return;x.mastered=!x.mastered;if(x.mastered)x.box=5;else{x.box=1;x.nextDue=Date.now()+86400000;}store.set('errorbook',eb);this.render();showToast(x.mastered?'🎉 已标记为掌握':'📌 已重新加入复习');},
+  remove(id){const eb=store.get('errorbook',[]).filter(e=>e.id!==id);store.set('errorbook',eb);this.render();showToast('🗑 已从错题本移除');}
 };
-ErrorBook.render();
+
+/* ===== 学习数据看板 ===== */
+window.Stats={
+  render(){
+    const all=QHist.all();
+    $('#stTotal').textContent=all.length;
+    $('#stAcc').textContent=(QHist.acc()??0)+'%';
+    const eb=store.get('errorbook',[]);
+    $('#stErr').textContent=eb.filter(x=>!x.mastered).length;
+    // 练习连续天数
+    const days=[...new Set(all.map(r=>new Date(r.t).toDateString()))].map(s=>new Date(s));
+    days.sort((a,b)=>b-a);
+    let streak=0;const today=new Date();today.setHours(0,0,0,0);
+    let cur=new Date(today);
+    if(days.length){
+      // 允许今天还没练
+      const set=new Set(days.map(d=>d.toDateString()));
+      if(!set.has(cur.toDateString()))cur.setDate(cur.getDate()-1);
+      while(set.has(cur.toDateString())){streak++;cur.setDate(cur.getDate()-1);}
+    }
+    $('#stStreak').textContent=streak;
+
+    // 模块掌握度
+    const stats=QHist.byCatStats();
+    const bars=QB.catKeys.map(c=>{
+      const o=stats[c]||{c:0,t:0};
+      const acc=o.t?Math.round(o.c/o.t*100):0;
+      const cls=o.t<5?'':(acc>=80?'strong':(acc<60?'weak':''));
+      return `<div class="stats-bar"><div class="head"><span class="name">${QB.catIcon(c)} ${QB.catName(c)}</span><span class="pct">${acc}% · ${o.c}/${o.t}</span></div><div class="track"><div class="fill ${cls}" style="width:${acc}%"></div></div></div>`;
+    }).join('');
+    $('#stModuleBars').innerHTML=bars||'<div style="color:var(--text-mute);font-size:13px;">暂无数据，先去刷几题吧～</div>';
+    // 强弱模块标签
+    const weakArr=[],strongArr=[];
+    QB.catKeys.forEach(c=>{const o=stats[c];if(!o||o.t<5)return;const r=o.c/o.t;if(r<0.6)weakArr.push(c);else if(r>=0.85)strongArr.push(c);});
+    $('#stWeakTags').innerHTML=weakArr.length?weakArr.map(c=>`<span class="weak-tag">${QB.catName(c)}</span>`).join(''):'<span style="font-size:12px;color:var(--text-mute);">暂无（数据不足或全部稳定）</span>';
+    $('#stStrongTags').innerHTML=strongArr.length?strongArr.map(c=>`<span class="strong-tag">${QB.catName(c)}</span>`).join(''):'<span style="font-size:12px;color:var(--text-mute);">继续努力～</span>';
+
+    // 14 天趋势
+    const trend=QHist.trend14();const max=Math.max(1,...trend.map(d=>d.n));
+    $('#stTrend').innerHTML=trend.map(d=>`<div class="col" style="height:${(d.n/max*100).toFixed(0)}%"><em>${d.n||''}</em><span>${d.label}</span></div>`).join('');
+  }
+};
+
+/* ===== 启动顺序：先加载题库，再渲染依赖题库的模块 ===== */
+(async function bootQuiz(){
+  await QB.load();
+  Quiz.init();
+  ErrorBook.render();
+  Stats.render();
+  observeReveal();
+})();
 
 /* ===== 笔记 ===== */
 const Notes={
