@@ -714,6 +714,10 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
       <div class="eb-stat"><div class="n" id="ebMastered" style="color:var(--emerald)">0</div><div class="l">已掌握</div></div>
       <div class="eb-stat"><div class="n" id="ebPending" style="color:var(--accent)">0</div><div class="l">待复习</div></div>
     </div>
+    <div class="eb-toolbar reveal" id="ebToolbar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:14px;">
+      <button class="chip" id="ebClearMastered" title="移除已标记为掌握的错题">🧹 清除已掌握</button>
+      <button class="chip" id="ebClearAll" style="color:var(--rose);border-color:var(--rose);" title="清空全部错题本">🗑️ 一键清空错题本</button>
+    </div>
     <div class="eb-list reveal reveal-d1" id="ebList"></div>
   </div>
 </section>
@@ -1336,7 +1340,21 @@ window.ErrorBook={
     }).join('');
   },
   toggleMaster(id){const eb=store.get('errorbook',[]);const x=eb.find(e=>e.id===id);if(!x)return;x.mastered=!x.mastered;if(x.mastered)x.box=5;else{x.box=1;x.nextDue=Date.now()+86400000;}store.set('errorbook',eb);this.render();showToast(x.mastered?'🎉 已标记为掌握':'📌 已重新加入复习');},
-  remove(id){const eb=store.get('errorbook',[]).filter(e=>e.id!==id);store.set('errorbook',eb);this.render();showToast('🗑 已从错题本移除');}
+  remove(id){const eb=store.get('errorbook',[]).filter(e=>e.id!==id);store.set('errorbook',eb);this.render();showToast('🗑 已从错题本移除');},
+  clearMastered(){
+    const eb=store.get('errorbook',[]);const n=eb.filter(e=>e.mastered).length;
+    if(!n)return showToast('当前没有已掌握的错题');
+    if(!confirm(`确定移除 ${n} 道已掌握的错题？此操作不可撤销。`))return;
+    store.set('errorbook',eb.filter(e=>!e.mastered));this.render();
+    showToast(`🧹 已清除 ${n} 道已掌握的错题`);
+  },
+  clearAll(){
+    const eb=store.get('errorbook',[]);if(!eb.length)return showToast('错题本已经是空的');
+    const w=prompt(`⚠️ 即将清空全部 ${eb.length} 道错题（含错题本进度、复习盒位）。\n此操作不可撤销！\n\n如确认请输入：清空`);
+    if(w!=='清空')return showToast('已取消');
+    store.removeItem? store.removeItem('errorbook') : store.set('errorbook',[]);
+    this.render();showToast('🗑️ 错题本已清空');
+  }
 };
 
 /* ===== 学习数据看板 ===== */
@@ -1387,6 +1405,11 @@ window.Stats={
   Quiz.init();
   ErrorBook.render();
   Stats.render();
+  // 错题本一键清空按钮绑定
+  const btnCM=document.getElementById('ebClearMastered');
+  const btnCA=document.getElementById('ebClearAll');
+  if(btnCM) btnCM.addEventListener('click',()=>ErrorBook.clearMastered());
+  if(btnCA) btnCA.addEventListener('click',()=>ErrorBook.clearAll());
   observeReveal();
 })();
 
