@@ -5,5 +5,9 @@
   Cache-Control: public, max-age=120
   Access-Control-Allow-Origin: *
 
+/shenlun.json
+  Cache-Control: public, max-age=120
+  Access-Control-Allow-Origin: *
+
 /index.html
   Cache-Control: public, max-age=60

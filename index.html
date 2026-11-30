@@ -426,6 +426,69 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
 
 .toast{position:fixed;top:84px;right:20px;z-index:1000;background:var(--text);color:var(--bg);padding:14px 22px;border-radius:14px;box-shadow:var(--shadow-lg);font-weight:700;font-size:14px;opacity:0;transform:translateX(40px);transition:all .3s;pointer-events:none;}
 .toast.show{opacity:1;transform:translateX(0);}
+
+/* ===== 申论实战训练 ===== */
+.sl-wrap{max-width:1160px;margin:0 auto;}
+.sl-papers{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px;}
+.sl-paper{padding:10px 18px;border-radius:var(--radius-pill);background:var(--surface);border:1.5px solid var(--border);font-weight:700;font-size:14px;color:var(--text-soft);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.sl-paper:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px);}
+.sl-paper.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(99,102,241,.3);}
+.sl-paper .ptag{font-size:11px;opacity:.85;font-weight:600;}
+.sl-info{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px;}
+.sl-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-pill);background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--text-soft);box-shadow:var(--shadow-sm);}
+.sl-badge b{color:var(--primary);font-size:15px;}
+.sl-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;}
+.sl-col-head{font-size:15px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--text);}
+.sl-materials{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow);position:sticky;top:84px;max-height:calc(100vh - 120px);overflow-y:auto;}
+.sl-mat{border-left:3px solid var(--primary);padding:4px 0 4px 14px;margin-bottom:18px;}
+.sl-mat:last-child{margin-bottom:0;}
+.sl-mat .mlbl{font-size:12px;font-weight:800;color:var(--primary);letter-spacing:.5px;margin-bottom:6px;}
+.sl-mat .mtxt{font-size:14px;line-height:1.95;color:var(--text-soft);text-align:justify;}
+.sl-questions{display:flex;flex-direction:column;gap:16px;}
+.sl-q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow);transition:box-shadow .2s;}
+.sl-q:hover{box-shadow:var(--shadow-lg);}
+.sl-q-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;}
+.sl-q-no{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sl-q-type{padding:4px 12px;border-radius:var(--radius-pill);background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;}
+.sl-q-score{padding:4px 12px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--accent) 18%,transparent);color:#B45309;font-size:12px;font-weight:800;}
+html[data-theme="dark"] .sl-q-score{color:var(--accent);}
+.sl-q-words{margin-left:auto;font-size:12px;font-weight:700;color:var(--text-mute);}
+.sl-q-stem{font-size:15px;line-height:1.85;color:var(--text);font-weight:600;margin-bottom:12px;}
+.sl-q-tips{background:var(--surface-alt);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.75;color:var(--text-soft);margin-bottom:14px;}
+.sl-q-tips b{color:var(--primary);}
+.sl-answer textarea{width:100%;min-height:120px;resize:vertical;padding:14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-alt);font-size:14px;line-height:1.85;color:var(--text);transition:border-color .2s;}
+.sl-answer textarea:focus{outline:none;border-color:var(--primary);}
+.sl-answer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.sl-wc{font-size:12px;font-weight:700;color:var(--text-mute);}
+.sl-wc.over{color:var(--rose);}
+.sl-wc.ok{color:var(--emerald);}
+.sl-save{font-size:12px;color:var(--text-mute);font-weight:600;}
+.sl-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.sl-btn{padding:8px 16px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;border:1.5px solid var(--border);background:var(--surface);color:var(--text-soft);cursor:pointer;transition:all .2s;}
+.sl-btn:hover{border-color:var(--primary);color:var(--primary);}
+.sl-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-color:transparent;}
+.sl-ref{display:none;margin-top:16px;border-top:1px dashed var(--border);padding-top:16px;}
+.sl-ref.open{display:block;animation:slFade .35s ease;}
+@keyframes slFade{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sl-ref-block{margin-bottom:16px;}
+.sl-ref-block:last-child{margin-bottom:0;}
+.sl-ref-h{font-size:13px;font-weight:900;color:var(--emerald);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.sl-ref-h.warn{color:var(--accent);}
+.sl-points{display:flex;flex-direction:column;gap:8px;}
+.sl-point{background:var(--surface-alt);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.75;}
+.sl-point .pk{font-weight:800;color:var(--primary);margin-right:6px;}
+.sl-point .pd{color:var(--text-soft);}
+.sl-ref-text{font-size:14px;line-height:1.95;color:var(--text-soft);background:color-mix(in srgb,var(--emerald) 8%,transparent);border-left:3px solid var(--emerald);padding:12px 16px;border-radius:0 10px 10px 0;white-space:pre-wrap;text-align:justify;}
+.sl-scoring{font-size:13px;line-height:1.75;color:var(--text-soft);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:10px;padding:10px 14px;}
+.sl-empty{text-align:center;color:var(--text-mute);padding:40px;font-size:14px;}
+@media(max-width:900px){
+  .sl-layout{grid-template-columns:1fr;}
+  .sl-materials{position:static;max-height:none;}
+}
+@media(max-width:768px){
+  .sl-q-words{margin-left:0;}
+  .sl-materials,.sl-q{padding:16px;}
+}
 </style>
 </head>
 <body>
@@ -438,6 +501,7 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
       <li><a href="#planner">计划生成</a></li>
       <li><a href="#timer">专注计时</a></li>
       <li><a href="#quiz">智能刷题</a></li>
+      <li><a href="#shenlun">申论训练</a></li>
       <li><a href="#errorbook">错题本</a></li>
       <li><a href="#stats">学习统计</a></li>
       <li><a href="#notes">学习笔记</a></li>
@@ -457,9 +521,9 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
   <div class="hero-inner">
     <div class="hero-eyebrow"><span class="dot"></span> 已为 100,000+ 考生提供备考规划</div>
     <h1>用科学的方法<br>奔赴 <span class="accent-word">体制内的星辰大海</span></h1>
-    <p class="lead">国考、省考、事业单位一站式备考平台：智能计划生成 · 专注计时 · 模块刷题 · 错题归集 · 笔记沉淀，让每一份努力都掷地有声。</p>
+    <p class="lead">国考、省考、事业单位一站式备考平台：智能计划生成 · 专注计时 · 模块刷题 · 申论实战 · 错题归集 · 笔记沉淀，让每一份努力都掷地有声。</p>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="num" data-counter="6">0</div><div class="lbl">核心模块</div></div>
+      <div class="hero-stat"><div class="num" data-counter="7">0</div><div class="lbl">核心模块</div></div>
       <div class="hero-stat"><div class="num" data-counter="500" data-suffix="+">0</div><div class="lbl">精选题目</div></div>
       <div class="hero-stat"><div class="num" data-counter="3">0</div><div class="lbl">考试覆盖</div></div>
       <div class="hero-stat"><div class="num" data-counter="365">0</div><div class="lbl">陪你每一天</div></div>
@@ -698,6 +762,25 @@ section.tinted{background:linear-gradient(180deg,transparent,var(--surface-alt) 
       </div>
     </div>
 
+  </div>
+</section>
+
+<section id="shenlun">
+  <div class="section-title reveal">
+    <span class="eyebrow">ESSAY PRACTICE</span>
+    <h2>申论 <span class="gradient-text">实战训练</span></h2>
+    <p>贴合山西省考 · 联考真题级模拟卷 · 给定资料 + 四大题型 + 参考答案与评分要点 · 作答自动保存</p>
+  </div>
+  <div class="sl-wrap">
+    <div class="sl-papers reveal" id="slPapers"></div>
+    <div class="sl-info reveal" id="slInfo"></div>
+    <div class="sl-layout">
+      <div class="sl-materials reveal" id="slMaterials">
+        <div class="sl-col-head">📄 给定资料</div>
+        <div class="sl-empty">正在加载申论模拟卷…</div>
+      </div>
+      <div class="sl-questions reveal reveal-d1" id="slQuestions"></div>
+    </div>
   </div>
 </section>
 
@@ -1399,6 +1482,114 @@ window.Stats={
   }
 };
 
+/* ===== 申论实战训练（山西省考） ===== */
+window.ShenLun={
+  data:null,papers:[],cur:0,_timers:{},
+  esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));},
+  countChars(s){return String(s||'').replace(/\s/g,'').length;},
+  parseLimit(wl){if(!wl)return null;const r=String(wl).match(/(\d+)\s*[—\-~]\s*(\d+)/);if(r)return{min:+r[1],max:+r[2]};const n=String(wl).match(/(\d+)/);return n?{max:+n[1]}:null;},
+  async init(){
+    try{
+      const res=await fetch('shenlun.json',{cache:'no-cache'});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      this.data=await res.json();
+    }catch(e){
+      console.warn('申论数据加载失败：',e);
+      $('#slMaterials').innerHTML='<div class="sl-col-head">📄 给定资料</div><div class="sl-empty">⚠️ 申论模拟卷加载失败，请检查网络或刷新重试。</div>';
+      return;
+    }
+    this.papers=this.data.papers||[];
+    this.renderInfo();
+    this.renderTabs();
+    this.select(0);
+  },
+  renderInfo(){
+    const info=(this.data&&this.data.examInfo)||{};const badges=[];
+    if(this.data.province)badges.push('🏛️ '+this.data.province);
+    if(info.duration)badges.push('⏱️ 考试时长 '+info.duration);
+    if(info.totalScore)badges.push('🎯 试卷总分 '+info.totalScore+' 分');
+    if(info.questionCount)badges.push('📋 作答题量 '+info.questionCount+' 题');
+    $('#slInfo').innerHTML=badges.map(b=>`<span class="sl-badge">${this.esc(b)}</span>`).join('');
+  },
+  renderTabs(){
+    $('#slPapers').innerHTML=this.papers.map((p,i)=>
+      `<button class="sl-paper${i===this.cur?' active':''}" data-i="${i}">📝 ${this.esc(p.title)}${p.tag?`<span class="ptag">${this.esc(p.tag)}</span>`:''}</button>`).join('');
+    $$('#slPapers .sl-paper').forEach(b=>b.addEventListener('click',()=>this.select(+b.dataset.i)));
+  },
+  select(i){
+    this.cur=i;const p=this.papers[i];if(!p)return;
+    $$('#slPapers .sl-paper').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+    this.renderMaterials(p);
+    this.renderQuestions(p);
+  },
+  renderMaterials(p){
+    const head=`<div class="sl-col-head">📄 给定资料 <span style="font-weight:600;color:var(--text-mute);font-size:12px;">· ${this.esc(p.title)}</span></div>`;
+    const body=(p.materials||[]).map(m=>`<div class="sl-mat"><div class="mlbl">${this.esc(m.label)}</div><div class="mtxt">${this.esc(m.text)}</div></div>`).join('');
+    $('#slMaterials').innerHTML=head+body;
+    $('#slMaterials').scrollTop=0;
+  },
+  renderQuestions(p){
+    const qs=p.questions||[];
+    if(!qs.length){$('#slQuestions').innerHTML='<div class="sl-empty">暂无题目</div>';return;}
+    $('#slQuestions').innerHTML=qs.map(q=>{
+      const saved=store.get('sl_'+q.id,'');
+      const pts=(q.points||[]).map(pt=>`<div class="sl-point"><span class="pk">${this.esc(pt.key)}</span><span class="pd">${this.esc(pt.desc)}</span></div>`).join('');
+      return `<div class="sl-q" data-qid="${this.esc(q.id)}">
+        <div class="sl-q-head">
+          <span class="sl-q-no">${q.no}</span>
+          <span class="sl-q-type">${this.esc(q.type)}</span>
+          <span class="sl-q-score">${q.score} 分</span>
+          <span class="sl-q-words">✍️ ${this.esc(q.wordLimit||'')}</span>
+        </div>
+        <div class="sl-q-stem">${this.esc(q.stem)}</div>
+        ${q.tips?`<div class="sl-q-tips"><b>💡 作答思路：</b>${this.esc(q.tips)}</div>`:''}
+        <div class="sl-answer">
+          <textarea data-ta="${this.esc(q.id)}" placeholder="在此作答，内容自动保存到本地…">${this.esc(saved)}</textarea>
+          <div class="sl-answer-bar">
+            <span class="sl-wc" data-wc="${this.esc(q.id)}"></span>
+            <span class="sl-save" data-save="${this.esc(q.id)}"></span>
+          </div>
+          <div class="sl-btns" style="margin-top:12px;">
+            <button class="sl-btn primary" data-ref="${this.esc(q.id)}">📖 查看参考答案与评分要点</button>
+            <button class="sl-btn" data-clear="${this.esc(q.id)}">🧹 清空作答</button>
+          </div>
+        </div>
+        <div class="sl-ref" data-refbox="${this.esc(q.id)}">
+          <div class="sl-ref-block"><div class="sl-ref-h">✅ 评分要点（踩分点）</div><div class="sl-points">${pts}</div></div>
+          <div class="sl-ref-block"><div class="sl-ref-h">📝 参考答案</div><div class="sl-ref-text">${this.esc(q.reference||'')}</div></div>
+          <div class="sl-ref-block"><div class="sl-ref-h warn">⚖️ 评分标准</div><div class="sl-scoring">${this.esc(q.scoring||'')}</div></div>
+        </div>
+      </div>`;
+    }).join('');
+    qs.forEach(q=>{
+      const ta=$(`textarea[data-ta="${q.id}"]`);
+      if(ta){this.updateWC(q,ta.value);ta.addEventListener('input',()=>{this.updateWC(q,ta.value);this.saveAnswer(q.id,ta.value);});}
+      const refBtn=$(`[data-ref="${q.id}"]`),refBox=$(`[data-refbox="${q.id}"]`);
+      if(refBtn&&refBox)refBtn.addEventListener('click',()=>{const open=refBox.classList.toggle('open');refBtn.textContent=open?'🙈 收起参考答案':'📖 查看参考答案与评分要点';});
+      const clr=$(`[data-clear="${q.id}"]`);
+      if(clr)clr.addEventListener('click',()=>{if(!confirm('确定清空本题作答？此操作不可撤销。'))return;store.set('sl_'+q.id,'');if(ta){ta.value='';this.updateWC(q,'');}this.flashSave(q.id,'🧹 已清空');});
+    });
+  },
+  updateWC(q,val){
+    const n=this.countChars(val);const el=$(`[data-wc="${q.id}"]`);if(!el)return;
+    const lim=this.parseLimit(q.wordLimit);let cls='',txt=`已写 ${n} 字`;
+    if(lim&&lim.max){
+      txt=(lim.min&&n>0&&n<lim.min)?`已写 ${n} 字 / 建议 ${lim.min}—${lim.max} 字`:`已写 ${n} 字 / 上限 ${lim.max} 字`;
+      if(n>lim.max){cls='over';txt+=` ⚠️ 超出 ${n-lim.max} 字`;}
+      else if(n>0){cls='ok';}
+    }
+    el.textContent=txt;el.className='sl-wc'+(cls?' '+cls:'');
+  },
+  saveAnswer(id,val){
+    clearTimeout(this._timers[id]);
+    this._timers[id]=setTimeout(()=>{store.set('sl_'+id,val);this.flashSave(id,'💾 已自动保存');},600);
+  },
+  flashSave(id,msg){
+    const el=$(`[data-save="${id}"]`);if(!el)return;
+    el.textContent=msg;clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent='';},1800);
+  }
+};
+
 /* ===== 启动顺序：先加载题库，再渲染依赖题库的模块 ===== */
 (async function bootQuiz(){
   await QB.load();
@@ -1410,6 +1601,8 @@ window.Stats={
   const btnCA=document.getElementById('ebClearAll');
   if(btnCM) btnCM.addEventListener('click',()=>ErrorBook.clearMastered());
   if(btnCA) btnCA.addEventListener('click',()=>ErrorBook.clearAll());
+  // 申论实战训练模块
+  if(window.ShenLun) ShenLun.init();
   observeReveal();
 })();
 
